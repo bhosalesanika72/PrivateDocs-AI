@@ -19,6 +19,7 @@ public class CorsConfig {
         configuration.setAllowedOriginPatterns(
                 List.of(
                         "http://localhost:5173",
+                        "http://127.0.0.1:5173",
                         "https://*.vercel.app",
                         "https://private-docs-ai.vercel.app",
                         "https://private-docs-kwnrfjtep-sanika12.vercel.app"

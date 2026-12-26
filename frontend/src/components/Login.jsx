@@ -1,12 +1,13 @@
 import { useState } from "react";
+import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/$/, "");
+import { API_URL } from "../api";
 
 export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -21,7 +22,7 @@ export default function Login() {
 
     setLoading(true);
     try {
-      const response = await fetch(`${API_URL}/api/auth/login`, {
+      const response = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email.trim(), password }),
@@ -55,9 +56,9 @@ export default function Login() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <div className="logo-box">◇</div>
-        <h1>PrivateDocs AI</h1>
-        <p className="auth-subtitle">Secure AI Workspace</p>
+        <div className="logo-box"><ShieldCheck size={24} /></div>
+        <p className="auth-brand">PrivateDocs AI</p>
+        <p className="auth-subtitle">Your private document workspace</p>
 
         <h2>Welcome back</h2>
         <p className="description">Sign in to your secure document workspace.</p>
@@ -66,8 +67,9 @@ export default function Login() {
 
         <form onSubmit={handleSubmit}>
           <div className="input-group">
-            <label>Email</label>
+            <label htmlFor="login-email">Email address</label>
             <input
+              id="login-email"
               type="email"
               value={email}
               placeholder="you@example.com"
@@ -77,14 +79,20 @@ export default function Login() {
           </div>
 
           <div className="input-group">
-            <label>Password</label>
-            <input
-              type="password"
-              value={password}
-              placeholder="Enter your password"
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-            />
+            <label htmlFor="login-password">Password</label>
+            <div className="password-field">
+              <input
+                id="login-password"
+                type={showPassword ? "text" : "password"}
+                value={password}
+                placeholder="Enter your password"
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+              />
+              <button type="button" className="password-toggle" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"}>
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+              </button>
+            </div>
           </div>
 
           <button className="primary-button" type="submit" disabled={loading}>

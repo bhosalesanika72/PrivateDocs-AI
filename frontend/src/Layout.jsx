@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Bot, FileText, Files, LogOut, Menu, Plus, ShieldCheck, X } from "lucide-react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 
 export default function Layout() {
@@ -18,28 +19,32 @@ export default function Layout() {
 
   return (
     <div className="app-shell">
-      <header className="app-navbar">
-        <div className="app-brand" onClick={() => navigate("/dashboard")}>
-          <span className="app-logo">◇</span>
-          <span>PrivateDocs AI</span>
+      <aside className={`app-sidebar ${open ? "sidebar-open" : ""}`}>
+        <div className="sidebar-brand">
+          <span className="brand-mark"><ShieldCheck size={21} /></span>
+          <span>PrivateDocs <small>AI WORKSPACE</small></span>
+          <button type="button" className="mobile-close" onClick={close} aria-label="Close navigation"><X size={20} /></button>
         </div>
-
-        <button className="menu-button" onClick={() => setOpen(!open)} aria-label="Open menu">
-          ☰
-        </button>
-
-        <nav className={`app-nav ${open ? "open" : ""}`}>
-          <NavLink to="/dashboard" onClick={close}>Dashboard</NavLink>
-          <NavLink to="/documents" onClick={close}>Documents</NavLink>
-          <NavLink to="/upload" onClick={close}>Upload</NavLink>
-          <NavLink to="/ai" onClick={close}>AI Assistant</NavLink>
-          <span className="user-name">{name}</span>
-          <button className="logout-button" onClick={logout}>Logout</button>
+        <p className="nav-caption">WORKSPACE</p>
+        <nav className="app-nav" aria-label="Main navigation">
+          <NavLink to="/dashboard" onClick={close}><Files size={18} /> Dashboard</NavLink>
+          <NavLink to="/documents" onClick={close}><FileText size={18} /> Documents</NavLink>
+          <NavLink to="/upload" onClick={close}><Plus size={18} /> Upload</NavLink>
+          <NavLink to="/ai" onClick={close}><Bot size={18} /> AI Assistant</NavLink>
         </nav>
-      </header>
-      <main className="app-content">
-        <Outlet />
-      </main>
+        <div className="sidebar-bottom">
+          <div className="profile-chip"><span className="profile-avatar">{name.charAt(0).toUpperCase()}</span><span className="profile-name">{name}<small>Personal workspace</small></span></div>
+          <button className="logout-button" onClick={logout}><LogOut size={17} /> Sign out</button>
+        </div>
+      </aside>
+      {open && <button className="sidebar-backdrop" onClick={close} aria-label="Close navigation" />}
+      <div className="app-main">
+        <header className="mobile-header">
+          <button type="button" className="menu-button" onClick={() => setOpen(true)} aria-label="Open navigation"><Menu size={21} /></button>
+          <span className="mobile-brand"><ShieldCheck size={20} /> PrivateDocs AI</span>
+        </header>
+        <main className="app-content"><Outlet /></main>
+      </div>
     </div>
   );
 }
