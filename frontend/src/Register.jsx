@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { API_URL } from "./api";
 
@@ -7,6 +8,7 @@ export default function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -53,9 +55,9 @@ export default function Register() {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <div className="logo-box">◇</div>
-        <h1>PrivateDocs AI</h1>
-        <p className="auth-subtitle">Secure AI Workspace</p>
+        <div className="logo-box"><ShieldCheck size={24} /></div>
+        <p className="auth-brand">PrivateDocs AI</p>
+        <p className="auth-subtitle">Your private document workspace</p>
 
         <h2>Create your account</h2>
         <p className="description">Create an account to securely manage your documents.</p>
@@ -64,18 +66,23 @@ export default function Register() {
 
         <form onSubmit={handleRegister}>
           <div className="input-group">
-            <label>Full Name</label>
-            <input value={name} placeholder="Your full name" onChange={(e) => setName(e.target.value)} autoComplete="name" />
+            <label htmlFor="register-name">Full name</label>
+            <input id="register-name" value={name} placeholder="Your full name" onChange={(e) => setName(e.target.value)} autoComplete="name" />
           </div>
 
           <div className="input-group">
-            <label>Email</label>
-            <input type="email" value={email} placeholder="you@example.com" onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+            <label htmlFor="register-email">Email address</label>
+            <input id="register-email" type="email" value={email} placeholder="you@example.com" onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
           </div>
 
           <div className="input-group">
-            <label>Password</label>
-            <input type="password" value={password} placeholder="Minimum 6 characters" onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
+            <label htmlFor="register-password">Password</label>
+            <div className="password-field">
+              <input id="register-password" type={showPassword ? "text" : "password"} value={password} placeholder="Minimum 6 characters" onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
+              <button type="button" className="password-toggle" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"}>
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+              </button>
+            </div>
           </div>
 
           <button className="primary-button" type="submit" disabled={loading}>
